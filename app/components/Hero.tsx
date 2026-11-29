@@ -13,16 +13,17 @@ const HEADLINE = 'Vacation rental cleaning that reports back.';
 // Desktop: the lead breaks exactly where the design's does (its column is 560 px at every desktop width), so a
 // browser that wraps text a little differently (Safari) still shows the same three lines.
 const LEAD_DESKTOP_LINES = [
-  'We clean, reset linens and restock your short-term rentals, then',
+  'We clean, re-linen and restock your short-term rentals, then',
   'send a full report within 30 minutes of lockup. You stop',
   'managing cleaners.',
 ];
 
-// Phones: wraps naturally with the screen (on a 390 px phone exactly as in the design, "short-" ending the first
-// line), but never leaves one word alone on a last line or splits "guest-ready" (Safari does both otherwise).
+// Phones: the lead wraps however the screen wraps it (on a 390 px phone exactly as in the design, "short-term" ending
+// the first line); it only never splits "re-linen". The checks never leave one word alone on a last line or split
+// "guest-ready" (Safari does both otherwise).
 // \u00A0 is a no-break space and \u2060 an invisible word joiner: same letters, same spacing as the design.
 const LEAD_MOBILE =
-  'We clean, reset linens and restock your short-term rentals, then send a full report within 30 minutes of lockup. You stop managing\u00A0cleaners.';
+  'We clean, re-\u2060linen and restock your short-term rentals, then send a full report within 30 minutes of lockup. You stop managing cleaners.';
 const CHECKS_MOBILE = [
   'Cleaning, linens and restock from one\u00A0partner',
   'A photo and damage report on every\u00A0turn',
@@ -42,7 +43,7 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
 // herotesthq, the whole photo scaled to 2400 x 1350 (nothing retouched). Shown 1000 to 1150 px wide.
 const desktopPhoto = getImageProps({
   src: '/hero-desktop-herotesthq.jpg',
-  alt: 'Abel Thomas, owner of Blue Bunny Turnover Services, in the Blue Bunny polo',
+  alt: "Blue Bunny's spokesman in the Blue Bunny polo, smiling with open hands in a vacation rental living room",
   width: 2400,
   height: 1350,
   sizes: '1150px',
@@ -50,9 +51,9 @@ const desktopPhoto = getImageProps({
   fetchPriority: 'high',
 }).props;
 
-// banner4, cropped to exactly what the design's 390 x 256 band shows (from the full-size original).
+// banner5: the same crop as banner4, exactly what the design's 390 x 256 band shows.
 const mobilePhoto = getImageProps({
-  src: '/hero-mobile-banner4.jpg',
+  src: '/hero-mobile-banner5.jpg',
   alt: 'A Blue Bunny specialist wiping down a stainless refrigerator door',
   width: 2048,
   height: 1344,
@@ -189,8 +190,11 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* The pilot form: a card under the ribbon on phones, one wide card across the bottom on desktop. */}
-        <HeroPilotForm />
+        {/* The pilot form: a card under the ribbon on phones, one wide card across the bottom on desktop.
+            On desktop its slot sets how far down the hero the card sits (see .formSlot). */}
+        <div className={s.formSlot}>
+          <HeroPilotForm />
+        </div>
       </section>
 
       {/* ---------- desktop trust ribbon, right under the hero ---------- */}

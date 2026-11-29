@@ -1,6 +1,6 @@
 /*
   Home page hero, from the design file (Blue Bunny design board, picked 24 Nov 2026).
-  Below 1024 px: "Staggered" in Labels' colors. The banner4 photo in a band, the headline on two white plates,
+  Below 1024 px: "Staggered" in Labels' colors. The banner5 photo in a band, the headline on two white plates,
   then the lead, the two buttons, the trust ribbon and the pilot form.
   From 1024 px: "Fade", version 2. The herotesthq photo dissolving into Mist behind the copy, the pilot form as
   one wide card across the bottom, and the trust ribbon under the hero.
@@ -112,7 +112,9 @@
   margin: 0;
   font-size: 16px;
   line-height: 1.45;
-  text-wrap: pretty;
+  /* plain wrapping: Safari's "pretty" breaks this paragraph differently from Chrome and the design at every phone
+     width; plain wrapping gives the design's lines in both */
+  text-wrap: wrap;
 }
 
 .checks {
@@ -255,10 +257,10 @@
 
 /* ================= desktop ================= */
 /*
-  The design's numbers, unchanged. His face stays 871 px into the text column at every width and his head clears
-  the header. Up to a 1596 px window the photo is 1000 px wide; from there to 1747 px it grows, up to 1150 px, just
-  enough to reach the window's right edge, and the band and the form card move down with it. On wider windows it
-  stops growing and its right edge fades into Mist. A Mist veil pinned to the text column fades the photo in.
+  The design's numbers, unchanged. The spokesman's face stays 871 px into the text column at every width and his
+  head clears the header. Up to a 1596 px window the photo is 1000 px wide; from there to 1747 px it grows, up to
+  1150 px, just enough to reach the window's right edge, and the band and the form card move down with it. On wider
+  windows it stops growing and its right edge fades into Mist. A Mist veil pinned to the text column fades the photo in.
 */
 @media (min-width: 1024px) {
   .mobileOnly {
@@ -391,6 +393,108 @@
   .photo {
     -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0), #000 78px);
     mask-image: linear-gradient(to left, rgba(0, 0, 0, 0), #000 78px);
+  }
+}
+
+/*
+  Short windows (option A, "crop the photo", picked 24 Nov 2026). The hero above takes its height from the window's
+  width alone: at 1680 px wide it needs a 965 px tall window, so a shorter one hid the bottom of the form and the
+  trust ribbon. When the window is too short, the hero now gives up height until the ribbon ends exactly at the
+  bottom of the window, in this order:
+    1. the form card moves up over the photo, and the photo's bottom is cut off with it (same size, same place);
+    2. near the copy, the copy's spacing tightens by up to 40 px (type sizes never change);
+    3. the gap under the card shrinks from 66 to 30 px.
+  Shorter still (under 823 px from 1200 px wide) the page scrolls, as before. Tall enough windows look as before.
+  The spokesman's hands: on a hero 1617 px or wider his thumb reaches past the card's right edge, so the card never
+  stops where that thumb would show on its own. It stays low enough that his hands show at least 10 px above it (the
+  gap under the card shrinks instead), or it moves up past them and the photo then ends just above the thumb.
+  Narrower than 1200 px (the form card wraps onto two rows there and the header is shorter) the hero keeps its
+  natural height. Needs container query units and svh; browsers without them keep the natural height everywhere.
+*/
+@supports (width: 1cqw) and (height: 1svh) {
+  @media (min-width: 1024px) {
+    .hero {
+      container-type: inline-size;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .desktopOnly,
+    .formSlot {
+      /* the photo's width and height (from the hero's width, as above) and where the card sits naturally */
+      --hero-photo-w: clamp(1000px, calc((50cqw + 24px - 295px) * 1.988072), 1150px);
+      --hero-photo-h: calc(var(--hero-photo-w) * 0.5625);
+      --hero-card-natural: calc(var(--hero-photo-w) * 0.494);
+      /* the window less the header (112), the form card (192) and the ribbon (59): room for the two gaps */
+      --hero-room: calc(100svh - 363px);
+      --hero-card-fit: min(var(--hero-card-natural), calc(var(--hero-room) - 66px));
+      /* card positions that would show his thumb without his hand (none on narrower heroes; set further down) */
+      --hero-hands-lo: -1000px;
+      --hero-hands-hi: -1000px;
+      /* a card that would stop in that band stays just below it instead, hands showing (x 1000: a step, not a slope) */
+      --hero-card-hands: clamp(
+        var(--hero-card-fit),
+        calc(var(--hero-card-fit) + (var(--hero-card-fit) - var(--hero-hands-lo)) * 1000),
+        max(var(--hero-card-fit), var(--hero-hands-hi))
+      );
+      /* where the card's top sits, and the gap under it; 430 px keeps 34 px between the tightened copy and the card */
+      --hero-card-top: max(430px, var(--hero-card-hands));
+      --hero-gap-below: clamp(30px, calc(var(--hero-room) - var(--hero-card-top)), 66px);
+      --hero-squeeze: clamp(0px, calc(470px - var(--hero-card-top)), 40px);
+      /* where the photo ends: as far under the card as it naturally reaches (0.066 x its width), or, with his hands
+         hidden, 40 px under the card but never down to his thumb */
+      --hero-photo-end-shown: calc(var(--hero-card-top) + var(--hero-photo-w) * 0.066);
+      --hero-photo-end-hidden: min(calc(var(--hero-card-top) + 40px), calc(var(--hero-photo-h) * 0.804 - 2.25px));
+      --hero-photo-end: clamp(
+        var(--hero-photo-end-hidden),
+        calc(var(--hero-photo-end-hidden) + (var(--hero-card-top) - var(--hero-hands-hi) + 0.5px) * 1000),
+        var(--hero-photo-end-shown)
+      );
+    }
+
+    .formSlot {
+      padding-top: var(--hero-card-top);
+      padding-bottom: var(--hero-gap-below);
+    }
+
+    .photo {
+      clip-path: inset(0 0 calc(100% - 1.25px - var(--hero-photo-end)) 0);
+    }
+
+    .copy {
+      top: calc(52px - 0.45 * var(--hero-squeeze));
+    }
+
+    .lead {
+      margin-top: calc(16px - 0.1 * var(--hero-squeeze));
+    }
+
+    .checksDesktop {
+      margin-top: calc(20px - 0.15 * var(--hero-squeeze));
+      gap: calc(9px - 0.05 * var(--hero-squeeze));
+    }
+
+    .talk {
+      margin-top: calc(22px - 0.2 * var(--hero-squeeze));
+    }
+  }
+
+  /* From a 1617 px wide hero his thumb passes the card's right edge. The card's top then stays at least 10 px below
+     the top of his thumb (hands showing) or at least 17 px above it (hands hidden). */
+  @container (width >= 1552px) {
+    .desktopOnly,
+    .formSlot {
+      --hero-hands-lo: calc(var(--hero-photo-h) * 0.804 - 18.25px);
+      --hero-hands-hi: calc(var(--hero-photo-h) * 0.818 + 8.75px);
+    }
+  }
+
+  @container (width < 1152px) {
+    .desktopOnly,
+    .formSlot {
+      --hero-card-top: var(--hero-card-natural);
+      --hero-gap-below: 66px;
+    }
   }
 }
 

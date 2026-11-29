@@ -39,11 +39,13 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://gobluebunny.com'),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  // Favicon: the bunny head on Apron Blue. Next links app/favicon.ico (16 to 256 px) by itself, with a
+  // content hash in its URL, so browsers (Safari above all) fetch it again whenever it changes.
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  manifest: "/site.webmanifest",
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,

@@ -492,7 +492,7 @@ export default function TurnoverCleaningPage() {
                   Sample Turnover Report
                 </p>
                 <div className="mt-5 overflow-hidden rounded-xl">
-                  <PdfViewerWrapper src="/sample-report.pdf" downloadAs="Blue-Bunny-Sample-Report.pdf" />
+                  <PdfViewerWrapper src="/blue-bunny-sample-turnover-report.pdf" downloadAs="Blue-Bunny-Sample-Report.pdf" />
                 </div>
               </div>
 

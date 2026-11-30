@@ -323,7 +323,7 @@ export default async function SampleReportPage({
 
             <p className="mt-6 text-center">
               <TrackedLink
-                href="/sample-report.pdf"
+                href="/blue-bunny-sample-turnover-report.pdf"
                 download="blue-bunny-sample-turnover-report.pdf"
                 event="pdf_download"
                 className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-[#2978A5] transition hover:text-[#0C1014]"

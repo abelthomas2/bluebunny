@@ -6,7 +6,7 @@ import { track } from '@/app/lib/analytics';
 const LEAD_ENDPOINT = '/api/leads';
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
-type FieldKey = 'phone' | 'email' | 'portfolioSize' | 'consent';
+type FieldKey = 'phone' | 'email' | 'portfolioSize';
 type FormErrors = Partial<Record<FieldKey, string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -62,7 +62,6 @@ export default function PmOnboardingForm({
     const phone = (formData.get('phone') as string | null)?.trim() ?? '';
     const email = (formData.get('email') as string | null)?.trim() ?? '';
     const portfolioSize = (formData.get('portfolioSize') as string | null)?.trim() ?? '';
-    const consent = formData.get('consent');
     const phoneDigits = phone.replace(/\D/g, '');
 
     if (phoneDigits.length < MIN_PHONE_DIGITS) {
@@ -75,10 +74,6 @@ export default function PmOnboardingForm({
 
     if (!portfolioSize) {
       errors.portfolioSize = 'Select your portfolio size.';
-    }
-
-    if (!consent) {
-      errors.consent = 'Please confirm consent before submitting.';
     }
 
     setFieldErrors(errors);
@@ -241,28 +236,6 @@ export default function PmOnboardingForm({
                 </p>
               )}
             </div>
-          </div>
-
-          <div className="space-y-1">
-            <div className="flex items-center gap-2.5">
-              <input
-                type="checkbox"
-                id="consent"
-                name="consent"
-                required
-                aria-invalid={Boolean(fieldErrors.consent)}
-                aria-describedby={fieldErrors.consent ? 'consent-error' : undefined}
-                className="h-4 w-4 shrink-0 accent-[#2978A5]"
-              />
-              <label htmlFor="consent" className="text-xs md:text-sm font-mono text-[#0C1014]">
-                I agree to be contacted by Blue Bunny.
-              </label>
-            </div>
-            {fieldErrors.consent && (
-              <p id="consent-error" className="text-xs font-mono text-red-600">
-                {fieldErrors.consent}
-              </p>
-            )}
           </div>
 
           <div>

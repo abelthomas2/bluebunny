@@ -47,7 +47,7 @@ const NEXT_STEPS = [
 const PHONE_LAYOUT_QUERY = '(max-width: 1023.98px)';
 
 type Status = 'idle' | 'invalid' | 'sending' | 'failed' | 'sent';
-type FieldKey = 'email' | 'phone' | 'portfolioSize' | 'consent';
+type FieldKey = 'email' | 'phone' | 'portfolioSize';
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
 // Same messages as before (and as in the design's error frames).
@@ -55,17 +55,15 @@ const MESSAGES: Record<FieldKey, string> = {
   email: 'Enter a valid email address.',
   phone: 'Phone number must include at least 10 digits.',
   portfolioSize: 'Select your portfolio size.',
-  consent: 'Please confirm consent before submitting.',
 };
 
-const FIELD_ORDER: FieldKey[] = ['email', 'phone', 'portfolioSize', 'consent'];
+const FIELD_ORDER: FieldKey[] = ['email', 'phone', 'portfolioSize'];
 
 const ID = {
   name: 'pilot-name',
   email: 'pilot-email',
   phone: 'pilot-phone',
   portfolioSize: 'pilot-size',
-  consent: 'pilot-consent',
 } as const;
 
 function validate(data: FormData): FieldErrors {
@@ -74,7 +72,6 @@ function validate(data: FormData): FieldErrors {
   if (text('phone').replace(/\D/g, '').length < MIN_PHONE_DIGITS) errors.phone = MESSAGES.phone;
   if (!EMAIL_PATTERN.test(text('email'))) errors.email = MESSAGES.email;
   if (!text('portfolioSize')) errors.portfolioSize = MESSAGES.portfolioSize;
-  if (!data.get('consent')) errors.consent = MESSAGES.consent;
   return errors;
 }
 
@@ -343,22 +340,6 @@ export default function HeroPilotForm() {
                 <ErrorText id={errorId('portfolioSize')}>{errors.portfolioSize}</ErrorText>
               )}
             </div>
-          </div>
-
-          <div className={s.consent}>
-            <label htmlFor={ID.consent} className={s.consentLabel}>
-              <input
-                id={ID.consent}
-                name="consent"
-                type="checkbox"
-                required
-                aria-invalid={Boolean(errors.consent)}
-                aria-describedby={errors.consent ? errorId('consent') : undefined}
-                className={s.checkbox}
-              />
-              <span>I agree to be contacted by Blue Bunny Turnover Services.</span>
-            </label>
-            {errors.consent && <ErrorText id={errorId('consent')}>{errors.consent}</ErrorText>}
           </div>
 
           {failed && (

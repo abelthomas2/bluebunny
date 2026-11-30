@@ -174,47 +174,7 @@
   margin-top: 1px;
 }
 
-/* ---------- consent, send ---------- */
-.consent {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.consentLabel {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-size: 14px;
-  line-height: 1.4;
-  cursor: pointer;
-}
-
-/* Drawn to match Chrome's own checkbox (the design file's look), so Safari shows the same box and tick. The box is
-   painted, not bordered, so the error outline stays square like Chrome's. */
-.checkbox {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  flex: none;
-  border: 0;
-  border-radius: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='0.5' y='0.5' width='19' height='19' rx='1.5' fill='white' stroke='%23767676'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
-  cursor: pointer;
-}
-
-.checkbox:checked {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='2' fill='%232978A5'/%3E%3Cpolyline points='4,10 8,14 15.9,4' fill='none' stroke='white' stroke-width='3.3' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/svg%3E");
-}
-
-.checkbox[aria-invalid='true'] {
-  outline: 2px solid #DC2726;
-  outline-offset: 2px;
-}
-
+/* ---------- send ---------- */
 .banner {
   display: flex;
   gap: 12px;
@@ -441,26 +401,25 @@
     white-space: nowrap;
   }
 
-  /* fields, then (if sending failed) the banner, then consent | note + button on one row */
+  /* fields, then (if sending failed) the banner, then the note and the button at the right */
   .form {
     margin-top: 0;
     flex: 1 1 0;
     min-width: min(100%, 700px);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      'fields fields'
-      'consent actions';
+      'fields'
+      'actions';
     row-gap: 14px;
-    column-gap: 0;
     align-items: center;
   }
 
   .formFailed {
     grid-template-areas:
-      'fields fields'
-      'banner banner'
-      'consent actions';
+      'fields'
+      'banner'
+      'actions';
   }
 
   .formHasErrors {
@@ -479,10 +438,6 @@
     display: contents;
   }
 
-  .consent {
-    grid-area: consent;
-  }
-
   .banner {
     grid-area: banner;
   }
@@ -490,10 +445,10 @@
   /* the note sits left of the button, centred on it */
   .actions {
     grid-area: actions;
+    justify-self: end;
     flex-direction: row-reverse;
     align-items: center;
     gap: 16px;
-    margin-left: 20px;
   }
 
   /* 250 px wide as in the design, and wider if a browser draws the first line wider than that */
@@ -668,11 +623,6 @@
 /* ---------- keyboard focus ---------- */
 .submit:focus-visible,
 .btn:focus-visible {
-  outline: 2px solid #1D5F8A;
-  outline-offset: 2px;
-}
-
-.checkbox:focus-visible {
   outline: 2px solid #1D5F8A;
   outline-offset: 2px;
 }

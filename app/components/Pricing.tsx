@@ -30,7 +30,7 @@ const FEES = [
   },
   {
     name: 'Offsite laundry',
-    price: '$20 + laundry at cost',
+    price: '$20',
     note: 'When there is no working washer or dryer on site, and on same-day turns over 3 bedrooms. Add $1 per mile if the laundry is more than ten miles away.',
   },
 ];

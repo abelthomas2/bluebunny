@@ -65,12 +65,19 @@
   border-radius: 16px;
 }
 .estimatorIntro { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
-.steppers { display: flex; flex-wrap: wrap; gap: 20px 36px; margin-top: 18px; }
+/*
+  The two dials share one line at every width (Abel, Dec 7, 2026). The space between them is the design's 36 px where
+  there is room and closes to as little as 10 px where there is not. On phones narrower than 372 px the round buttons
+  and the spaces beside the number also shrink a little (38 px buttons at 320 px wide), so both dials still fit when
+  each shows two digits.
+*/
+.steppers { display: grid; grid-template-columns: auto minmax(10px, 36px) auto; justify-content: start; margin-top: 18px; }
 .stepper { display: flex; flex-direction: column; gap: 8px; }
-.stepperRow { display: flex; align-items: center; gap: 12px; }
+.stepper:nth-child(2) { grid-column: 3; }
+.stepperRow { display: flex; align-items: center; gap: clamp(5px, calc((100vw - 320px) * 0.135 + 5px), 12px); }
 .round {
-  width: 44px;
-  height: 44px;
+  width: clamp(38px, calc((100vw - 320px) * 0.115 + 38px), 44px);
+  height: clamp(38px, calc((100vw - 320px) * 0.115 + 38px), 44px);
   border-radius: 999px;
   background: #FFFFFF;
   border: 1px solid #5E6E7B;
@@ -143,12 +150,6 @@
 .feeHead { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
 .feeName { flex: 1 1 0; min-width: 0; font-size: 15px; font-weight: 500; }
 .feeNote { margin: 3px 0 0; font-size: 14px; line-height: 1.45; color: #5E6E7B; }
-
-/* the narrowest phones: a long price ("$20 + laundry at cost") drops under its name when the two cannot share a line */
-@media (max-width: 359.98px) {
-  .feeHead { flex-wrap: wrap; gap: 2px 16px; }
-  .feeName { flex: 1 0 auto; }
-}
 
 /* ================= computers ================= */
 @media (min-width: 1024px) {

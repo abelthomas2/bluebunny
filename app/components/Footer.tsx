@@ -8,7 +8,7 @@ const EMAIL = 'hello@gobluebunny.com';
 /** The footer, from the design file (Blue Bunny design board): who we are, how to reach us, and three things to read. */
 export default function Footer() {
   return (
-    <footer className={s.footer} data-action-bar="hide">
+    <footer className={s.footer}>
       <div className={s.inner}>
         <div className={s.columns}>
           <div className={s.brand}>

@@ -12,7 +12,6 @@ import HowItStarts from '@/app/components/HowItStarts';
 import Faq from '@/app/components/Faq';
 import Closing from '@/app/components/Closing';
 import Footer from '@/app/components/Footer';
-import ActionBar from '@/app/components/ActionBar';
 import { SITE_DESCRIPTION, SITE_TITLE } from '@/app/lib/siteMetadata';
 import { geistMono } from '@/app/lib/fonts';
 
@@ -55,9 +54,6 @@ export default function TurnoverCleaningPage() {
       </main>
 
       <Footer />
-
-      {/* Phones and tablets: "Start a pilot" and "Call or text" along the bottom once the hero has scrolled away */}
-      <ActionBar />
     </div>
   );
 }

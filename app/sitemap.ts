@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gobluebunny.com").replace(/\/+$/, "");
 
+// Only the pages search engines are asked to index. The privacy page, /oldhome, /turn and the two property
+// forms carry "noindex", so they are left out.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
@@ -11,10 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${siteUrl}/privacy`,
+      url: `${siteUrl}/samplereport`,
       lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 0.5,
+      priority: 0.8,
     },
   ];
 }

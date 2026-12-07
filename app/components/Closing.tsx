@@ -9,7 +9,7 @@ const CHIPS = ['Reporting after every turn', 'Calendar-synced scheduling', 'Same
 /** The closing call to action on Apron Blue, with the bunny peeking over the footer. */
 export default function Closing() {
   return (
-    <section className={s.closing} data-action-bar="hide">
+    <section className={s.closing}>
       <div className={s.inner}>
         <div className={s.text}>
           <h2 className={s.title}>Try us on 3 to 5 doors. Keep your current setup on the rest.</h2>

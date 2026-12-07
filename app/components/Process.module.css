@@ -3,9 +3,8 @@
   Three parts: the six steps, the public SOP, and the reclean guarantee.
 
   The six steps change shape with the screen:
-  - Phones (under 720 px): one card at a time, swiped sideways. Each card says which step it is, shows how far
-    along that is in six small bars, and names the next step as a link. This is the "Guided" carousel Abel picked
-    on Dec 7, 2026. The swiping is plain CSS (scroll snapping); Steps.tsx makes the links work.
+  - Phones (under 720 px): a row of cards to swipe sideways, the next step peeking in from the right edge. The same
+    row as the reviews (Abel, Dec 7, 2026). The swiping is plain CSS (scroll snapping).
   - Tablets (720 px to 1023 px): a grid, three across. The design file has no tablet drawing of this section.
   - Computers (1024 px and up): the design's grid beside the SOP and the guarantee, with the longer wording.
 
@@ -40,25 +39,25 @@
 /* ================= the six steps ================= */
 
 /*
-  Phones: a row that scrolls sideways and stops on each card. It reaches the edges of the screen (the section has
-  20 px of padding each side), so a card slides in from the very edge. The gap is as wide as that padding, which
-  keeps the next card out of sight until it is swiped in.
+  Phones: a row to swipe sideways, the same as the reviews. Each card is a little narrower than the screen, so the
+  next step peeks in from the right edge. The row reaches the edges of the screen (the section has 20 px of padding
+  each side) and stops on each card. Card width: the design's 84% of the row is the card's inside; its padding and
+  border add 42 px.
 
   The 2 px and 4 px of padding above and below leave room for the cards' shadow, which the row would otherwise cut
-  off. The same amounts are taken back as negative margin, so the card sits exactly where a plain card would and
-  the space under it is the same 10 px as between the other cards of this section.
+  off. The same amounts are taken back as negative margin, so the cards sit exactly where plain cards would and
+  the space under them is the same 10 px as between the other cards of this section.
 */
 .steps {
   list-style: none;
   margin: -2px -20px -4px;
   padding: 2px 20px 4px;
   display: flex;
-  gap: 20px;
+  gap: 12px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding: 0 20px;
-  scroll-behavior: smooth;
   scrollbar-width: none;
 }
 
@@ -66,51 +65,15 @@
   display: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .steps {
-    scroll-behavior: auto;
-  }
-}
-
-/* every card is as tall as the tallest, with its links along the bottom */
+/* every card is as tall as the tallest */
 .step {
-  flex: 0 0 100%;
+  flex: 0 0 calc(84% + 42px);
   min-width: 0;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
-  display: flex;
-  flex-direction: column;
-  padding: 16px 20px 0;
+  padding: 20px;
 }
 
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-/* six small bars: this step and the ones before it are filled */
-.bars {
-  display: flex;
-  gap: 3px;
-}
-
-.bar {
-  display: block;
-  width: 14px;
-  height: 4px;
-  border-radius: 2px;
-  background: rgba(41, 120, 165, 0.2);
-}
-
-.barOn {
-  background: #2978A5;
-}
-
-/* the plain step number, for the grids */
 .num {
-  display: none;
   font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
   font-weight: 600;
   font-size: 15px;
@@ -118,83 +81,21 @@
 }
 
 .title {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   font-size: 18px;
   font-weight: 600;
   line-height: 1.3;
 }
 
 .text {
-  margin: 4px 0 14px;
-  font-size: 15px;
+  margin: 6px 0 0;
+  font-size: 14.5px;
   line-height: 1.5;
 }
 
 /* the longer wording is for computers */
 .long {
   display: none;
-}
-
-.foot {
-  margin-top: auto;
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-top: 1px solid #E2EEF5;
-}
-
-.back,
-.next {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-family: inherit;
-  font-weight: 600;
-  line-height: normal;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/*
-  14 px and 14.5 px. On phones narrower than 378 px both shrink a little, so "Back" and the longest "Next: ..."
-  still fit on one line together (at 360 px wide: 12.9 px and 13.4 px).
-*/
-.back {
-  font-size: min(14px, calc((100vw - 140px) / 17));
-  color: #5E6E7B;
-}
-
-/* always at the right, also on the first card, which has no "Back" */
-.next {
-  margin-left: auto;
-  font-size: min(14.5px, calc((100vw - 140px) / 16.4));
-  color: #1D5F8A;
-  text-align: right;
-}
-
-.pre {
-  font-weight: 500;
-  color: #5E6E7B;
-}
-
-.again {
-  color: #5E6E7B;
-}
-
-.back:hover,
-.next:hover {
-  color: #0C1014;
-}
-
-.flip {
-  display: flex;
-  transform: rotate(180deg);
 }
 
 /* ================= the SOP and the guarantee ================= */
@@ -345,11 +246,6 @@
     padding: 16px 18px;
   }
 
-  .top,
-  .foot {
-    display: none;
-  }
-
   .num {
     display: block;
   }
@@ -444,8 +340,6 @@
 }
 
 /* ---------- keyboard focus ---------- */
-.back:focus-visible,
-.next:focus-visible,
 .button:focus-visible {
   outline: 2px solid #1D5F8A;
   outline-offset: 2px;

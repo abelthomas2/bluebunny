@@ -41,9 +41,6 @@ export default function Pricing() {
             <p className={s.example}>
               <strong>Example: </strong>3 BR / 2 BA = $50 + (3 × $19) + (2 × $18) = <strong>$143</strong>
             </p>
-            <p className={s.fine}>
-              The base fee covers the kitchen, living areas and common spaces. Studios are priced as 1 BR / 1 BA.
-            </p>
             <p className={s.terms}>Weekly invoices on net-7 terms. No deposit, no long-term contract.</p>
 
             <h3 className={`${s.label} ${s.labelAddOns}`}>Add-on services</h3>

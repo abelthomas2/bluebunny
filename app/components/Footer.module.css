@@ -1,0 +1,58 @@
+/* The footer, from the design file (Blue Bunny design board). Phones first; the design's computer sizes start at 1024 px. */
+.footer {
+  background: #0C1014;
+  padding: 40px 20px 28px;
+  color: #FFFFFF;
+  font-family: var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.inner { max-width: 680px; margin: 0 auto; }
+.columns { display: flex; flex-wrap: wrap; gap: 28px; }
+.brand { flex: 2 1 320px; min-width: 0; }
+/* the bunny head beside the name: the brand rule's gap, and the head 5% of its height above centre */
+.by { display: flex; align-items: center; gap: 18px; }
+.head { display: block; flex: none; width: 37.6px; max-width: none; height: 46px; position: relative; top: -2.3px; }
+.name {
+  margin: 0;
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5DAFD5;
+}
+.tagline { margin: 4px 0 0; font-size: 18px; font-weight: 600; color: #FFFFFF; }
+.areas { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: #90A4AE; max-width: 420px; }
+
+.column { flex: 1 1 180px; min-width: 0; }
+.heading {
+  margin: 0 0 12px;
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #90A4AE;
+}
+.links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.links a { color: #FFFFFF; text-decoration: none; }
+.links a:hover { color: #5DAFD5; }
+.quiet { color: #90A4AE; }
+
+.legal {
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  color: #90A4AE;
+}
+
+@media (min-width: 1024px) {
+  .footer { padding: 56px 24px 36px; }
+  .inner { max-width: 1152px; }
+  .columns { gap: 40px; }
+  .name { font-size: 13px; }
+  .legal { margin-top: 40px; }
+}

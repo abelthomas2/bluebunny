@@ -1,0 +1,49 @@
+/*
+  The action bar along the bottom of the screen on phones and tablets, from the design file (Blue Bunny design board).
+  It sits under the header and the open menu (z-index 50 and 60 in NavBar.module.css). Computers keep "Start a pilot" in
+  the header, so the bar is not shown from 1024 px.
+*/
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: #FFFFFF;
+  border-top: 1px solid #E2EEF5;
+  box-shadow: 0 -8px 24px rgba(12, 16, 20, 0.1);
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 10px;
+  font-family: var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif;
+  transform: translateY(110%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+.show { transform: none; visibility: visible; transition: transform 0.25s ease, visibility 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .show { transition: none; }
+}
+
+.button {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.primary { background: #2978A5; color: #FFFFFF; border: 1px solid #2978A5; }
+.secondary { background: #FFFFFF; color: #0C1014; border: 1px solid #5E6E7B; }
+
+@media (min-width: 1024px) {
+  .bar { display: none; }
+}

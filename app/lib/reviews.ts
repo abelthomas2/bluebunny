@@ -4,9 +4,10 @@
  * To change what the site shows: edit the values below, then deploy
  * (commit on main + push). Nothing else needs to be touched.
  *
- * Reviews are listed newest first. Every entry in the list is displayed
- * (carousel on mobile, grid on desktop), so trim the list to control
- * how many appear.
+ * Reviews show in the order they are listed here. Laura Cyriac and Vacation
+ * Homes in the Sun come first (Abel, Dec 7, 2026); the rest are newest first.
+ * Every entry in the list is displayed (a row to swipe on phones, a grid on
+ * tablets and computers), so trim the list to control how many appear.
  */
 
 export type Review = {
@@ -41,6 +42,18 @@ export const GOOGLE_RATING_COUNT: number | null = 6;
 
 export const reviews: Review[] = [
   {
+    author: 'Laura Cyriac',
+    rating: 5,
+    text: "Abel and his team do a great job cleaning our rentals. If you're looking for a reliable cleaner look no further. Love that they send us detailed reports after every clean as well, gives us great peace of mind.",
+    date: '2026-05-05',
+  },
+  {
+    author: 'VACATION HOMES IN THE SUN LLC',
+    rating: 5,
+    text: 'Came through for a last-minute clean. Great service',
+    date: '2026-02-05',
+  },
+  {
     author: 'Chunks 1994',
     rating: 5,
     text: "Been using this company to service my portfolio for a month now and they've given me no issues thus far. I'd recommend Blue Bunny to anyone looking to take the hassle of turnover cleaning off their plate",
@@ -58,18 +71,6 @@ export const reviews: Review[] = [
     rating: 5,
     text: 'Good reliable cleaners. Show up on time and do a good job. I would recommend them!',
     date: '2026-09-05',
-  },
-  {
-    author: 'Laura Cyriac',
-    rating: 5,
-    text: "Abel and his team do a great job cleaning our rentals. If you're looking for a reliable cleaner look no further. Love that they send us detailed reports after every clean as well, gives us great peace of mind.",
-    date: '2026-05-05',
-  },
-  {
-    author: 'VACATION HOMES IN THE SUN LLC',
-    rating: 5,
-    text: 'Came through for a last-minute clean. Great service',
-    date: '2026-02-05',
   },
   {
     author: 'Chloe brown',

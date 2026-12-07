@@ -1,0 +1,60 @@
+/*
+  The closing call to action, from the design file (Blue Bunny design board): Apron Blue, with the bunny peeking over
+  the footer (the brand rule's 78.2% of the head, see BunnyPeek.tsx). Phones first; computers from 1024 px.
+*/
+.closing {
+  background: #5DAFD5;
+  padding: 40px 20px 0;
+  position: relative;
+  overflow: hidden;
+  color: #0C1014;
+  font-family: var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.inner { max-width: 680px; margin: 0 auto; }
+.title { margin: 0; font-weight: 700; font-size: 27px; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.chips { display: none; list-style: none; margin: 22px 0 0; padding: 0; flex-wrap: wrap; gap: 8px; }
+.chips li { font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace; font-size: 13px; color: #0C1014; background: #FFFFFF; border-radius: 999px; padding: 8px 14px; }
+
+.buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ink { background: #0C1014; color: #FFFFFF; border: 1px solid #0C1014; }
+.ink:hover { background: #1D2630; }
+.white { background: #FFFFFF; color: #0C1014; border: 1px solid #0C1014; font-size: 14.5px; padding: 0 12px; }
+.white:hover { background: #F4F9FD; }
+
+.where { margin: 0; font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace; color: #0C1014; }
+.whereWide { display: none; }
+.whereNarrow { font-size: 12.5px; line-height: 1.6; padding-bottom: 22px; }
+.foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.foot .peekWide { display: none; }
+
+@media (min-width: 1024px) {
+  .closing { padding: 72px 24px 0; }
+  .inner { max-width: 1152px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+  .text { flex: 3 1 560px; min-width: 0; padding-bottom: 72px; }
+  .title { font-size: 44px; line-height: 1.08; max-width: 640px; }
+  .chips { display: flex; }
+  .buttons { flex-direction: row; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .button { display: inline-flex; }
+  .white { font-size: 15px; padding: 0 24px; }
+  .whereWide { display: block; font-size: 13px; margin-top: 20px; }
+  .whereNarrow { display: none; }
+  .foot { flex: 0 0 auto; align-self: flex-end; margin: 0 24px 0 0; display: block; }
+  .foot .peekNarrow { display: none; }
+  .foot .peekWide { display: flex; }
+}

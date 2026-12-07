@@ -1,0 +1,61 @@
+/*
+  "Your first turns within 72 hours." How a pilot starts, from the design file (Blue Bunny design board).
+  Phones first; the design's computer sizes start at 1024 px. The shared frame and heading are in Section.module.css.
+*/
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+.step {
+  background: #FFFFFF;
+  border: 1px solid #E2EEF5;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(12, 16, 20, 0.06);
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.num { font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace; font-weight: 600; font-size: 15px; color: #2978A5; padding-top: 2px; }
+.stepText { min-width: 0; }
+.title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.text { margin: 3px 0 0; font-size: 14.5px; line-height: 1.5; }
+
+.terms { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.terms li {
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  color: #0C1014;
+  background: #FFFFFF;
+  border: 1px solid #E2EEF5;
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+.tail { margin-top: 24px; }
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #2978A5;
+  color: #FFFFFF;
+  border: 1px solid #2978A5;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.button:hover { background: #1D5F8A; border-color: #1D5F8A; }
+
+@media (min-width: 1024px) {
+  .steps { gap: 20px; }
+  .step { display: block; padding: 24px; }
+  .num { padding-top: 0; }
+  .title { margin-top: 6px; font-size: 20px; font-weight: 700; }
+  .text { margin-top: 8px; font-size: 15px; line-height: 1.55; }
+  .terms { margin-top: 28px; }
+  .tail { margin-top: 28px; display: flex; justify-content: center; }
+  .button { display: inline-flex; }
+}

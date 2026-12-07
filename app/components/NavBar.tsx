@@ -8,13 +8,12 @@ import { FORM_ANCHOR, PHONE_DISPLAY, PHONE_TEL, SUPPORT_HOURS, TOP_ANCHOR } from
 import BunnyPeek from '@/app/components/BunnyPeek';
 import s from './NavBar.module.css';
 
-// Header and phone menu from the design file. The labels are the design's; each link points at the
-// section the page has today, so nothing dead-ends while the rest of the page is being replaced.
+// Header and phone menu from the design file. Each link points at its section on the home page.
 const NAV_LINKS = [
   { label: 'Reporting', href: '#reporting' },
   { label: 'Process', href: '#process' },
   { label: 'Pricing', href: '#pricing' },
-  { label: 'Team', href: '#cleaner-vetting' },
+  { label: 'Team', href: '#team' },
   { label: 'FAQ', href: '#faq' },
 ];
 
@@ -23,9 +22,9 @@ const MENU_LINKS = [
   { label: 'Reporting', href: '#reporting' },
   { label: 'Our process', href: '#process' },
   { label: 'Pricing', href: '#pricing' },
-  { label: 'Our team', href: '#cleaner-vetting' },
-  { label: 'Reviews', href: '#proof' },
-  { label: 'How it starts', href: '#onboarding-steps' },
+  { label: 'Our team', href: '#team' },
+  { label: 'Reviews', href: '#reviews' },
+  { label: 'How it starts', href: '#how-it-starts' },
   { label: 'FAQ', href: '#faq' },
 ];
 

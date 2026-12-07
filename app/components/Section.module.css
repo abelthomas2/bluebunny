@@ -1,0 +1,90 @@
+/*
+  The frame the redesigned home page sections share, from the design file (Blue Bunny design board): the
+  section's padding, its content column, and the centered heading block (a short Apron Blue rule, the headline
+  and, where a section has one, a line under the headline).
+  Below 1024 px the sizes are the board's phone sizes; from 1024 px they are its desktop sizes. That is the same
+  switch the hero uses. Between a phone and 1024 px the column stops at 680 px, like the hero's.
+*/
+
+.section {
+  padding: 44px 20px;
+  color: #0C1014;
+  font-family: var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+  /* a link to the section lands just under the header, which stays on screen: 80 px tall, 112 px from 1152 px wide */
+  scroll-margin-top: 80px;
+}
+
+.white {
+  background: #FFFFFF;
+}
+
+.inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.rule {
+  width: 40px;
+  height: 2px;
+  border-radius: 2px;
+  background: #5DAFD5;
+  margin: 0 auto 16px;
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.intro {
+  margin: 12px auto 0;
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.5;
+  /* plain wrapping, as in the hero: Safari's "pretty" breaks short lines differently from Chrome and the design */
+  text-wrap: wrap;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 80px 24px;
+  }
+
+  .inner {
+    max-width: 1152px;
+  }
+
+  .head {
+    margin-bottom: 40px;
+  }
+
+  .rule {
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .intro {
+    margin-top: 14px;
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1152px) {
+  .section {
+    scroll-margin-top: 112px;
+  }
+}

@@ -47,6 +47,20 @@ const PATHS = {
       <line x1="12" y1="17" x2="12.01" y2="17" />
     </>
   ),
+  message: <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />,
+  camera: (
+    <>
+      <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" />
+      <circle cx="12" cy="13" r="4" />
+    </>
+  ),
+  layers: (
+    <>
+      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+      <polyline points="2 17 12 22 22 17" />
+      <polyline points="2 12 12 17 22 12" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof PATHS;
@@ -94,6 +108,25 @@ export function Star({ size = 16 }: { size?: number }) {
       style={{ flex: 'none', display: 'block' }}
     >
       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+    </svg>
+  );
+}
+
+/** The solid white play triangle on the film's round button. */
+export function PlayGlyph({ size = 18, className }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="#FFFFFF"
+      stroke="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+      style={{ display: 'block' }}
+    >
+      <polygon points="7 4 20 12 7 20 7 4" />
     </svg>
   );
 }

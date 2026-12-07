@@ -248,10 +248,19 @@
   color: #2978A5;
 }
 
-/* Tablets: the headline plates grow with the band. */
+/* Tablets: the headline plates grow with the band, and "that reports back." sits right under the first line at the
+   left instead of at the bottom right (Abel, Dec 7). 1.295em is a plate's height without its padding, so the gap
+   between the two plates is the same 4 px as the one between the chip and the first plate. */
 @media (min-width: 600px) and (max-width: 1023.98px) {
   .bandTitle {
     font-size: clamp(30px, 5vw, 44px);
+  }
+
+  .plateBottom {
+    left: 12px;
+    right: auto;
+    top: calc(56px + 1.295em);
+    bottom: auto;
   }
 }
 

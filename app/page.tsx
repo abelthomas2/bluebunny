@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import NavBar from '@/app/components/NavBar';
 import Hero from '@/app/components/Hero';
+import GuestFirst from '@/app/components/GuestFirst';
 import TrackedLink from '@/app/components/TrackedLink';
 import PdfViewerWrapper from '@/app/components/PdfViewerWrapper';
 import dynamic from 'next/dynamic';
@@ -9,7 +10,6 @@ const FaqAccordion       = dynamic(() => import('@/app/components/FaqAccordion')
 const PriceCalculator    = dynamic(() => import('@/app/components/PriceCalculator'));
 const AddOnsFees         = dynamic(() => import('@/app/components/AddOnsFees'));
 const ProcessCarousel    = dynamic(() => import('@/app/components/ProcessCarousel'));
-const PainPointsCarousel = dynamic(() => import('@/app/components/PainPointsCarousel'));
 const ReviewsCarousel    = dynamic(() => import('@/app/components/ReviewsCarousel'));
 import { SITE_DESCRIPTION, SITE_TITLE } from '@/app/lib/siteMetadata';
 import { GOOGLE_RATING, GOOGLE_RATING_COUNT, REVIEWS_URL, reviews, type ReviewCard } from '@/app/lib/reviews';
@@ -17,46 +17,6 @@ import { formatTimeAgo } from '@/app/lib/timeAgo';
 import { geistMono } from '@/app/lib/fonts';
 
 // ─── Section data ─────────────────────────────────────────────────────────────
-
-const painPoints = [
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-        <line x1="12" y1="9" x2="12" y2="13" />
-        <line x1="12" y1="17" x2="12.01" y2="17" />
-      </svg>
-    ),
-    text: 'Your cleaner no-shows unannounced, and you find out there\'s a problem when the guest does.',
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
-      </svg>
-    ),
-    text: "You're still personally texting cleaners the night before to confirm tomorrow's turns.",
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" />
-        <circle cx="12" cy="13" r="4" />
-      </svg>
-    ),
-    text: 'A guest reports a dirty unit, and you have no photos, no paper trail, no leverage.',
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="12 2 2 7 12 12 22 7 12 2" />
-        <polyline points="2 17 12 22 22 17" />
-        <polyline points="2 12 12 17 22 12" />
-      </svg>
-    ),
-    text: 'Cleaning, laundry, restock, and inspection are all managed separately — by you.',
-  },
-];
 
 const pmValueCards = [
   {
@@ -299,54 +259,8 @@ export default function TurnoverCleaningPage() {
         {/* ── Section 02: Hero ── */}
         <Hero />
 
-{/* ── Section 04: Pain Points ── */}
-        <section
-          id="pain-points"
-          className="section-shell section-anchor bg-white"
-        >
-          <div className="mx-auto max-w-6xl">
-            <header className="px-4 text-center md:px-0">
-              <SectionAccent />
-              <h2 className="text-3xl font-bold tracking-tight text-[#0C1014] md:text-5xl">
-                If this sounds familiar, you&rsquo;re not alone
-              </h2>
-            </header>
-
-            {/* Mobile: carousel */}
-            <div className="md:hidden">
-              <PainPointsCarousel items={painPoints} />
-            </div>
-
-            {/* Desktop: grid */}
-            <div className="hidden md:mt-12 md:grid md:gap-5 md:grid-cols-2">
-              {painPoints.map((item) => (
-                <article
-                  key={item.text}
-                  className="flex items-start gap-5 rounded-2xl border border-[#E2EEF5] bg-white p-6 shadow-sm"
-                >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF6FB] text-[#2978A5]">
-                    {item.icon}
-                  </div>
-                  <p className="text-sm font-mono leading-relaxed text-[#0C1014]">
-                    {item.text}
-                  </p>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-5 rounded-2xl border-2 border-[#E2EEF5] bg-white px-6 py-5 text-center shadow-sm">
-              <p className="text-sm font-mono leading-relaxed text-[#0C1014]">
-                You&rsquo;re spending hours every week coordinating cleaners across your portfolio.
-              </p>
-            </div>
-
-            <div className="mt-5 md:mt-8 rounded-2xl border-2 border-[#5DAFD5]/50 bg-[#F0F9FF] px-6 py-5 text-center shadow-sm">
-              <p className="text-sm font-mono font-semibold leading-relaxed text-[#2978A5]">
-                Blue Bunny handles the entire clean, documentation, and restock process &mdash; so you can stop managing cleaners.
-              </p>
-            </div>
-          </div>
-        </section>
+        {/* ── Section 04: You should not hear it from the guest first ── */}
+        <GuestFirst />
 
         {/* ── Section 05: Four Pillars ── */}
         <section

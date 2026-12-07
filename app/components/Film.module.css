@@ -1,0 +1,100 @@
+/*
+  The film, from the design file (Blue Bunny design board): a 16:9 card with the film's poster, a round play
+  button in its corner and a caption under it. Pressing the card puts YouTube's player in its place.
+*/
+
+.film {
+  margin: 0;
+}
+
+.card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 18px 44px rgba(12, 16, 20, 0.12);
+  background: #0C1014;
+  /* keeps the player inside the rounded corners in Safari */
+  isolation: isolate;
+}
+
+/* the whole poster is the play button */
+.poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+}
+
+.posterImage {
+  object-fit: cover;
+}
+
+.play {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: #2978A5;
+  border: 2px solid #FFFFFF;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playGlyph {
+  width: 18px;
+  height: 18px;
+}
+
+.poster:hover .play {
+  background: #1D5F8A;
+}
+
+/* a ring inside the card's edge, readable over any part of the photo */
+.poster:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 3px #1D5F8A;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #0C1014;
+}
+
+.caption {
+  margin-top: 12px;
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  color: #5E6E7B;
+}
+
+@media (min-width: 1024px) {
+  .play {
+    right: 20px;
+    bottom: 20px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .playGlyph {
+    width: 24px;
+    height: 24px;
+  }
+}

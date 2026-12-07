@@ -3,13 +3,14 @@ import Image from 'next/image';
 import NavBar from '@/app/components/NavBar';
 import Hero from '@/app/components/Hero';
 import GuestFirst from '@/app/components/GuestFirst';
+import Reporting from '@/app/components/Reporting';
+import WhatYouGet from '@/app/components/WhatYouGet';
+import Process from '@/app/components/Process';
 import TrackedLink from '@/app/components/TrackedLink';
-import PdfViewerWrapper from '@/app/components/PdfViewerWrapper';
 import dynamic from 'next/dynamic';
 const FaqAccordion       = dynamic(() => import('@/app/components/FaqAccordion'));
 const PriceCalculator    = dynamic(() => import('@/app/components/PriceCalculator'));
 const AddOnsFees         = dynamic(() => import('@/app/components/AddOnsFees'));
-const ProcessCarousel    = dynamic(() => import('@/app/components/ProcessCarousel'));
 const ReviewsCarousel    = dynamic(() => import('@/app/components/ReviewsCarousel'));
 import { SITE_DESCRIPTION, SITE_TITLE } from '@/app/lib/siteMetadata';
 import { GOOGLE_RATING, GOOGLE_RATING_COUNT, REVIEWS_URL, reviews, type ReviewCard } from '@/app/lib/reviews';
@@ -17,67 +18,6 @@ import { formatTimeAgo } from '@/app/lib/timeAgo';
 import { geistMono } from '@/app/lib/fonts';
 
 // ─── Section data ─────────────────────────────────────────────────────────────
-
-const pmValueCards = [
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-        <line x1="16" y1="2" x2="16" y2="6" />
-        <line x1="8" y1="2" x2="8" y2="6" />
-        <line x1="3" y1="10" x2="21" y2="10" />
-      </svg>
-    ),
-    title: 'Automatic Scheduling',
-    description:
-      'We sync with your PMS so turnovers are scheduled the moment a guest books. No more last-minute cleaner headaches.',
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-        <line x1="3" y1="6" x2="21" y2="6" />
-        <path d="M16 10a4 4 0 01-8 0" />
-      </svg>
-    ),
-    title: 'Consumables, Covered',
-    description:
-      'We source, deliver, and restock guest essentials through the optional Blue Bunny Consumables Program. No supply runs, no extra vendors.',
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="16" y1="13" x2="8" y2="13" />
-        <line x1="16" y1="17" x2="8" y2="17" />
-        <line x1="10" y1="9" x2="8" y2="9" />
-      </svg>
-    ),
-    title: 'Actionable Reporting',
-    description:
-      'A photo report detailing damage flags, inventory, and action items is delivered to your inbox 30 minutes post-turn.',
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-        <polyline points="17 6 23 6 23 12" />
-      </svg>
-    ),
-    title: 'Scales With You',
-    description:
-      'Works whether you manage 5 doors or 50. Add properties without adding to your workload.',
-  },
-];
-
-const reportDeliverables = [
-  'Before & after photos, every room',
-  'Damage & maintenance flags with severity rating',
-  'Low-supply alerts with restock counts',
-  'Linen condition & towel inventory',
-  'Lockup confirmation with timestamp',
-];
 
 const pricingBaseRows = [
   { component: 'Base fee (kitchen + living)', price: '$50' },
@@ -262,198 +202,14 @@ export default function TurnoverCleaningPage() {
         {/* ── Section 04: You should not hear it from the guest first ── */}
         <GuestFirst />
 
-        {/* ── Section 05: Four Pillars ── */}
-        <section
-          id="what-pms-get"
-          className="section-shell section-anchor bg-[#F4F9FD]"
-        >
-          <div className="mx-auto max-w-6xl">
-            <header className="px-4 text-center md:px-0">
-              <SectionAccent />
-              <h2 className="text-3xl font-bold tracking-tight text-[#0C1014] md:text-5xl">
-                Everything you need to stop babysitting turnovers
-              </h2>
-            </header>
+        {/* ── Section 05: A report, not a folder of photos ── */}
+        <Reporting />
 
-            <div className="mt-8 md:mt-12 overflow-hidden rounded-2xl shadow-md">
-              <Image
-                src="/babysitting2.webp"
-                alt="Turnover cleaning team preparing a property"
-                width={1200}
-                height={500}
-                sizes="(max-width: 768px) 100vw, 1200px"
-                className="aspect-[2/1] w-full object-cover md:aspect-auto md:h-72"
-                style={{ objectPosition: '50% 50%' }}
-              />
-            </div>
+        {/* ── Section 06: Everything you need to stop babysitting turnovers ── */}
+        <WhatYouGet />
 
-            <div className="mt-8 md:mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {pmValueCards.map((card) => (
-                <article
-                  key={card.title}
-                  className="flex flex-col rounded-2xl border border-[#E2EEF5] bg-white p-6 shadow-sm"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF6FB] text-[#2978A5]">
-                    {card.icon}
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold text-[#0C1014]">{card.title}</h3>
-                  <p className="mt-2 grow text-sm font-mono leading-relaxed text-[#0C1014]">
-                    {card.description}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Section 06: Our Process ── */}
-        <section
-          id="our-process"
-          className="section-shell section-anchor bg-white"
-        >
-          <div className="mx-auto max-w-6xl">
-            <header className="px-4 text-center md:px-0">
-              <SectionAccent />
-              <h2 className="text-3xl font-bold tracking-tight text-[#0C1014] md:text-5xl">
-                What happens on every single turn
-              </h2>
-              <p className="mx-auto mt-5 max-w-3xl text-sm font-mono leading-relaxed text-[#0C1014] md:text-base">
-                Every turnover follows the same 6-step protocol &mdash; regardless of who&rsquo;s working that day. The full SOP our specialists work from is
-                below.
-              </p>
-            </header>
-
-            <ProcessCarousel />
-
-            {/* SOP PDF Viewer + Guarantee */}
-            <div className="mt-6 grid items-start gap-5 md:grid-cols-2">
-              <div className="flex flex-col rounded-2xl border border-[#E2EEF5] bg-white p-6 shadow-sm min-w-0">
-                <p className="text-xs font-mono font-semibold uppercase tracking-[0.3em] text-[#2978A5] md:text-sm">
-                  Full Cleaning SOP
-                </p>
-                <div className="mt-5 overflow-hidden rounded-xl">
-                  <PdfViewerWrapper src="/sop.pdf" downloadAs="Blue-Bunny-SOP.pdf" />
-                </div>
-              </div>
-              <div className="rounded-2xl border-2 border-[#5DAFD5]/50 bg-[#F0F9FF] shadow-sm">
-                {/* Mobile: compact single-line banner */}
-                <div className="flex items-center gap-4 px-6 py-5 md:hidden">
-                  <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#2978A5] text-white">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  </span>
-                  <p className="text-sm font-mono font-semibold leading-relaxed text-[#2978A5]">
-                    Free reclean within 5 hours if the property doesn&rsquo;t meet guest-ready standards.
-                  </p>
-                </div>
-                {/* Desktop: expanded card */}
-                <div className="hidden flex-col p-6 md:flex">
-                  <div className="flex items-center gap-4">
-                    <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#2978A5] text-white">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    </span>
-                    <p className="text-xs font-mono font-semibold uppercase tracking-[0.3em] text-[#2978A5]">Our guarantee</p>
-                  </div>
-                  <h3 className="mt-4 text-xl font-bold tracking-tight text-[#0C1014] md:text-2xl">
-                    Free reclean within 5 hours if the property doesn&rsquo;t meet guest-ready standards.
-                  </h3>
-                  <p className="mt-4 font-mono text-sm leading-relaxed text-[#0C1014]">
-                    Every turn is photo-documented from arrival to lockup. If something isn&rsquo;t right, we have the photos to know exactly what happened — and we come back to fix it, no questions asked.
-                  </p>
-                  <ul className="mt-5 space-y-3">
-                    {[
-                      'Call or text us — we respond immediately',
-                      'Dispatch within the hour',
-                      'No charge, no paperwork, no back-and-forth',
-                    ].map((item) => (
-                      <li key={item} className="flex items-start gap-3 font-mono text-sm text-[#0C1014]">
-                        <span aria-hidden className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5DAFD5]" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        {/* ── Section 07: Reporting Showcase ── */}
-        <section
-          id="deliverable-report"
-          className="section-shell section-anchor bg-[#F4F9FD]"
-        >
-          <div className="mx-auto max-w-6xl">
-            <header className="px-4 text-center md:px-0">
-              <SectionAccent />
-              <h2 className="text-3xl font-bold tracking-tight text-[#0C1014] md:text-5xl">
-                Turnover reporting your team can actually use
-              </h2>
-              <p className="mx-auto mt-5 max-w-3xl text-sm font-mono leading-relaxed text-[#0C1014] md:text-base">
-                Most cleaners send a folder of photos. You&rsquo;ll get a structured report
-                with everything your team needs to act before the next guest walks in.
-              </p>
-            </header>
-
-            <div className="mt-8 md:mt-12 grid items-start gap-5 md:grid-cols-2">
-              {/* Report PDF viewer */}
-              <div className="flex flex-col rounded-2xl border border-[#E2EEF5] bg-white p-6 shadow-sm min-w-0">
-                <p className="text-xs font-mono font-semibold uppercase tracking-[0.3em] text-[#2978A5] md:text-sm">
-                  Sample Turnover Report
-                </p>
-                <div className="mt-5 overflow-hidden rounded-xl">
-                  <PdfViewerWrapper src="/blue-bunny-sample-turnover-report.pdf" downloadAs="Blue-Bunny-Sample-Report.pdf" />
-                </div>
-              </div>
-
-              {/* Deliverables */}
-              <div className="flex flex-col rounded-2xl border border-[#E2EEF5] bg-white p-6 shadow-sm min-w-0">
-                <p className="text-xs font-mono font-semibold uppercase tracking-[0.3em] text-[#2978A5] md:text-sm">
-                  Every report includes:
-                </p>
-                <ul className="mt-5 flex-1 space-y-3">
-                  {reportDeliverables.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-3 rounded-xl border border-[#E2EEF5] bg-[#F4F9FD] px-4 py-3 text-sm font-mono text-[#0C1014]"
-                    >
-                      <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5DAFD5]" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <TrackedLink
-                  href="#pm-onboarding-form"
-                  event="cta_onboarding_tap"
-                  eventProps={{ location: 'what_pms_get' }}
-                  className="mt-6 inline-flex w-fit items-center rounded-full bg-[#2978A5] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0C1014] md:hidden"
-                >
-                  Request Onboarding
-                </TrackedLink>
-                <TrackedLink
-                  href="#pm-onboarding-form"
-                  event="cta_onboarding_tap"
-                  eventProps={{ location: 'what_pms_get' }}
-                  className="mt-6 hidden w-fit items-center rounded-full bg-[#2978A5] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0C1014] md:inline-flex"
-                >
-                  Request Onboarding
-                </TrackedLink>
-                <TrackedLink
-                  href="/samplereport"
-                  event="sample_report_tap"
-                  eventProps={{ location: 'what_pms_get' }}
-                  className="mt-6 font-mono text-sm font-semibold text-[#2978A5] transition hover:text-[#0C1014]"
-                >
-                  Follow this turn from arrival to lockup →
-                </TrackedLink>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* ── Section 07: What happens on every single turn ── */}
+        <Process />
 
         {/* ── Section 08: Pricing ── */}
         <section

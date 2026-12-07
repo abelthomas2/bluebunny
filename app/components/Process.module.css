@@ -1,0 +1,452 @@
+/*
+  "What happens on every single turn." The process section, from the design file (Blue Bunny design board).
+  Three parts: the six steps, the public SOP, and the reclean guarantee.
+
+  The six steps change shape with the screen:
+  - Phones (under 720 px): one card at a time, swiped sideways. Each card says which step it is, shows how far
+    along that is in six small bars, and names the next step as a link. This is the "Guided" carousel Abel picked
+    on Dec 7, 2026. The swiping is plain CSS (scroll snapping); Steps.tsx makes the links work.
+  - Tablets (720 px to 1023 px): a grid, three across. The design file has no tablet drawing of this section.
+  - Computers (1024 px and up): the design's grid beside the SOP and the guarantee, with the longer wording.
+
+  The shared section frame and heading are in Section.module.css.
+*/
+
+.body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* shared by the step cards and the SOP card */
+.card,
+.step {
+  background: #FFFFFF;
+  border: 1px solid #E2EEF5;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(12, 16, 20, 0.06);
+}
+
+/* the small capital label */
+.label {
+  margin: 0;
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1D5F8A;
+}
+
+/* ================= the six steps ================= */
+
+/*
+  Phones: a row that scrolls sideways and stops on each card. It reaches the edges of the screen (the section has
+  20 px of padding each side), so a card slides in from the very edge. The gap is as wide as that padding, which
+  keeps the next card out of sight until it is swiped in.
+
+  The 2 px and 4 px of padding above and below leave room for the cards' shadow, which the row would otherwise cut
+  off. The same amounts are taken back as negative margin, so the card sits exactly where a plain card would and
+  the space under it is the same 10 px as between the other cards of this section.
+*/
+.steps {
+  list-style: none;
+  margin: -2px -20px -4px;
+  padding: 2px 20px 4px;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 20px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.steps::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steps {
+    scroll-behavior: auto;
+  }
+}
+
+/* every card is as tall as the tallest, with its links along the bottom */
+.step {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* six small bars: this step and the ones before it are filled */
+.bars {
+  display: flex;
+  gap: 3px;
+}
+
+.bar {
+  display: block;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(41, 120, 165, 0.2);
+}
+
+.barOn {
+  background: #2978A5;
+}
+
+/* the plain step number, for the grids */
+.num {
+  display: none;
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-weight: 600;
+  font-size: 15px;
+  color: #2978A5;
+}
+
+.title {
+  margin: 10px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.text {
+  margin: 4px 0 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* the longer wording is for computers */
+.long {
+  display: none;
+}
+
+.foot {
+  margin-top: auto;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #E2EEF5;
+}
+
+.back,
+.next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: normal;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+  14 px and 14.5 px. On phones narrower than 378 px both shrink a little, so "Back" and the longest "Next: ..."
+  still fit on one line together (at 360 px wide: 12.9 px and 13.4 px).
+*/
+.back {
+  font-size: min(14px, calc((100vw - 140px) / 17));
+  color: #5E6E7B;
+}
+
+/* always at the right, also on the first card, which has no "Back" */
+.next {
+  margin-left: auto;
+  font-size: min(14.5px, calc((100vw - 140px) / 16.4));
+  color: #1D5F8A;
+  text-align: right;
+}
+
+.pre {
+  font-weight: 500;
+  color: #5E6E7B;
+}
+
+.again {
+  color: #5E6E7B;
+}
+
+.back:hover,
+.next:hover {
+  color: #0C1014;
+}
+
+.flip {
+  display: flex;
+  transform: rotate(180deg);
+}
+
+/* ================= the SOP and the guarantee ================= */
+/* one gap between the steps, the SOP and the guarantee: no wider space after the steps (Abel, Dec 7, 2026) */
+.side {
+  min-width: 0;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sop {
+  padding: 18px;
+}
+
+/* the bunny head beside the edition line */
+.by {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.head {
+  display: block;
+  flex: none;
+  width: 24.5px;
+  max-width: none;
+  height: 30px;
+  position: relative;
+  top: -1.5px;
+}
+
+.sopTitle {
+  margin: 12px 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.meta {
+  margin: 0;
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  color: #5E6E7B;
+}
+
+.sopText {
+  margin: 12px 0 16px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 24px;
+  background: #FFFFFF;
+  color: #0C1014;
+  border: 1px solid #5E6E7B;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease;
+}
+
+.button:hover {
+  border-color: #0C1014;
+}
+
+.promise {
+  padding: 18px;
+  background: #EEF6FB;
+  border: 2px solid rgba(93, 175, 213, 0.5);
+  border-radius: 16px;
+}
+
+.promiseTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.checkdot {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #2978A5;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.promiseTitle {
+  margin: 12px 0 10px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.terms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.term {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.termNum {
+  flex: none;
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1D5F8A;
+}
+
+/* ================= from 720 px (tablets and up): the steps are a grid, nothing slides ================= */
+@media (min-width: 720px) {
+  .steps {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .step {
+    padding: 16px 18px;
+  }
+
+  .top,
+  .foot {
+    display: none;
+  }
+
+  .num {
+    display: block;
+  }
+
+  .title {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+
+  .text {
+    margin: 4px 0 0;
+    font-size: 14.5px;
+  }
+
+  /* the SOP and the guarantee side by side, as far below the steps as the steps are from each other */
+  .side {
+    margin-top: 12px;
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .side > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* ================= computers: the design's grid of steps, with the SOP and the guarantee beside it ================= */
+@media (min-width: 1024px) {
+  .body {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  /*
+    As many columns as fit at 220 px or more each: three from about 1130 px wide, two below that. (The design
+    file says 200 px, which gives the same three columns at its own width but very narrow cards just above 1040 px.)
+  */
+  .steps {
+    flex: 2 1 600px;
+    min-width: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 16px;
+  }
+
+  .step {
+    display: block;
+    padding: 20px;
+  }
+
+  .num {
+    display: inline;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .text {
+    margin-top: 6px;
+  }
+
+  .short {
+    display: none;
+  }
+
+  .long {
+    display: block;
+  }
+
+  .side {
+    flex: 1 1 320px;
+    margin-top: 0;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .side > * {
+    flex: none;
+  }
+
+  .sop,
+  .promise {
+    padding: 22px;
+  }
+
+  .promiseTitle {
+    font-size: 20px;
+  }
+}
+
+/* ---------- keyboard focus ---------- */
+.back:focus-visible,
+.next:focus-visible,
+.button:focus-visible {
+  outline: 2px solid #1D5F8A;
+  outline-offset: 2px;
+}

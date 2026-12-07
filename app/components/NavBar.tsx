@@ -11,17 +11,17 @@ import s from './NavBar.module.css';
 // Header and phone menu from the design file. The labels are the design's; each link points at the
 // section the page has today, so nothing dead-ends while the rest of the page is being replaced.
 const NAV_LINKS = [
-  { label: 'Reporting', href: '#deliverable-report' },
-  { label: 'Process', href: '#our-process' },
+  { label: 'Reporting', href: '#reporting' },
+  { label: 'Process', href: '#process' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'Team', href: '#cleaner-vetting' },
   { label: 'FAQ', href: '#faq' },
 ];
 
 const MENU_LINKS = [
-  { label: 'What you get', href: '#what-pms-get' },
-  { label: 'Reporting', href: '#deliverable-report' },
-  { label: 'Our process', href: '#our-process' },
+  { label: 'What you get', href: '#what-you-get' },
+  { label: 'Reporting', href: '#reporting' },
+  { label: 'Our process', href: '#process' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'Our team', href: '#cleaner-vetting' },
   { label: 'Reviews', href: '#proof' },

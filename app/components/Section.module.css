@@ -20,6 +20,10 @@
   background: #FFFFFF;
 }
 
+.mist {
+  background: #F4F9FD;
+}
+
 .inner {
   max-width: 680px;
   margin: 0 auto;

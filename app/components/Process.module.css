@@ -4,7 +4,8 @@
 
   The six steps change shape with the screen:
   - Phones (under 720 px): a row of cards to swipe sideways, the next step peeking in from the right edge. The same
-    row as the reviews (Abel, Dec 7, 2026). The swiping is plain CSS (scroll snapping).
+    row as the reviews (Abel, Dec 7, 2026). Each card is headed "Step 01 of 06" and all but the last carry a small
+    "Swipe" cue. The swiping is plain CSS (scroll snapping).
   - Tablets (720 px to 1023 px): a grid, three across. The design file has no tablet drawing of this section.
   - Computers (1024 px and up): the design's grid beside the SOP and the guarantee, with the longer wording.
 
@@ -73,7 +74,29 @@
   padding: 20px;
 }
 
+/* phones: which step of how many, and a cue to swipe (not on the last card) */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.swipe {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5E6E7B;
+}
+
+/* the plain step number, for the grids */
 .num {
+  display: none;
   font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
   font-weight: 600;
   font-size: 15px;
@@ -81,7 +104,7 @@
 }
 
 .title {
-  margin: 6px 0 0;
+  margin: 10px 0 0;
   font-size: 18px;
   font-weight: 600;
   line-height: 1.3;
@@ -244,6 +267,10 @@
 
   .step {
     padding: 16px 18px;
+  }
+
+  .top {
+    display: none;
   }
 
   .num {

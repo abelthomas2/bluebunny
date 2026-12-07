@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/app/components/BrandIcons';
 import { useGuidedRow } from '@/app/components/useGuidedRow';
 import s from './Process.module.css';
 
@@ -38,15 +39,17 @@ const STEPS = [
   },
 ];
 
+const TOTAL = STEPS.length;
 const two = (n: number) => String(n).padStart(2, '0');
 
 /**
  * The six steps of a turn.
  *
  * On a phone they are a row to swipe sideways, with the next step peeking in from the right edge: the same row as the
- * reviews. (Abel, Dec 7, 2026: "Make the step carousel in the SOP section match the review carousel.") The swiping is
- * plain CSS (Process.module.css); the script only notes, once, that a visitor moved the row.
- * On tablets and computers the same six cards sit in a grid.
+ * reviews. Each card is headed "Step 01 of 06", so it is plain there are more, and every card but the last carries a
+ * small "Swipe" cue at its top right. (Abel, Dec 7, 2026.) The swiping is plain CSS (Process.module.css); the script
+ * only notes, once, that a visitor moved the row.
+ * On tablets and computers the same six cards sit in a grid, each with its plain number.
  */
 export default function Steps() {
   // used here for its row-watching only: it reports the first swipe as carousel_advance { carousel: 'process' }
@@ -56,6 +59,15 @@ export default function Steps() {
     <ol ref={row} className={s.steps}>
       {STEPS.map((step, i) => (
         <li key={step.title} className={s.step}>
+          <div className={s.top}>
+            <span className={s.label}>{`Step ${two(i + 1)} of ${two(TOTAL)}`}</span>
+            {i < TOTAL - 1 ? (
+              <span className={s.swipe} aria-hidden="true">
+                Swipe
+                <Icon name="arrow" size={16} />
+              </span>
+            ) : null}
+          </div>
           <span className={s.num}>{two(i + 1)}</span>
           <h3 className={s.title}>{step.title}</h3>
           <p className={`${s.text} ${s.short}`}>{step.short}</p>

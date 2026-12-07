@@ -1,6 +1,6 @@
 /*
   "Price any turn yourself." The pricing section, from the design file (Blue Bunny design board).
-  Three parts: the base prices with the add-on list, the estimator, and the situational fees.
+  Two parts: the base prices with the add-on list, and the estimator.
   Phones first; the design's computer sizes start at 1024 px, like the other sections.
   The shared section frame and heading are in Section.module.css.
 */
@@ -50,8 +50,7 @@
 .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #E2EEF5; }
 .row:last-child { border-bottom: 0; }
 .rowName { flex: 1 1 0; min-width: 0; font-size: 15px; font-weight: 500; }
-.rowPrice,
-.feePrice { font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.rowPrice { font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600; white-space: nowrap; }
 
 /* ================= the estimator ================= */
 .estimator {
@@ -141,16 +140,6 @@
 .sum { display: block; margin-top: 4px; font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace; font-size: 13px; color: #5E6E7B; }
 .total { font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace; font-weight: 600; font-size: 28px; }
 
-/* ================= situational fees ================= */
-.feesCard { margin-top: 16px; padding: 18px; min-width: 0; }
-.labelFees { margin-bottom: 6px; }
-.fees { list-style: none; margin: 0; padding: 0; }
-.fee { padding: 11px 0; border-bottom: 1px solid #E2EEF5; }
-.fee:last-child { border-bottom: 0; }
-.feeHead { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
-.feeName { flex: 1 1 0; min-width: 0; font-size: 15px; font-weight: 500; }
-.feeNote { margin: 3px 0 0; font-size: 14px; line-height: 1.45; color: #5E6E7B; }
-
 /* ================= computers ================= */
 @media (min-width: 1024px) {
   .pair { gap: 24px; }
@@ -170,12 +159,4 @@
   .wide { display: inline; }
   .total { font-size: 34px; }
 
-  .feesCard { margin-top: 24px; padding: 24px; }
-  .labelFees { margin-bottom: 14px; }
-  .fees { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px 32px; }
-  .fee { padding: 0; border-bottom: 0; min-width: 0; }
-  .feeHead { gap: 12px; }
-  .feeName { flex: 0 1 auto; font-size: 16px; font-weight: 600; }
-  .feePrice { font-size: 15px; }
-  .feeNote { margin-top: 4px; line-height: 1.5; }
 }

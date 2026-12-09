@@ -61,13 +61,16 @@ const RIBBON: { icon: IconName; label: string; short: string }[] = [
 // so a phone never downloads the desktop photo and a computer never downloads the phone crop.
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
-// herotesthq, the whole photo scaled to 2400 x 1350 (nothing retouched). Shown 1000 to 1150 px wide.
+// The spokesman photo, the whole picture scaled to 2400 x 1350 (nothing retouched). Its file was called
+// "hero-desktop-herotesthq.jpg" until Dec 9, 2026: same picture, renamed so the name does not say "test".
+// "sizes" is the width it is shown at: 1000 px up to a 1596 px window, then growing to 1150 px (see .photo).
+// With that a browser takes the version that fits its screen: a 2x laptop the 2048 px one, a 1x screen the 1080 px one.
 const desktopPhoto = getImageProps({
-  src: '/hero-desktop-herotesthq.jpg',
+  src: '/hero-desktop-spokesman.jpg',
   alt: "Blue Bunny's spokesman in the Blue Bunny polo, smiling with open hands in a vacation rental living room",
   width: 2400,
   height: 1350,
-  sizes: '1150px',
+  sizes: '(min-width: 1597px) 1150px, 1000px',
   loading: 'eager',
   fetchPriority: 'high',
 }).props;

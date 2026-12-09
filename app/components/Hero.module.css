@@ -2,7 +2,7 @@
   Home page hero, from the design file (Blue Bunny design board, picked 24 Nov 2026).
   Below 1024 px: "Staggered" in Labels' colors. The banner5 photo in a band, the headline on two white plates,
   then the lead, the two buttons, the trust ribbon and the pilot form.
-  From 1024 px: "Fade", version 2. The herotesthq photo dissolving into Mist behind the copy, the pilot form as
+  From 1024 px: "Fade", version 2. The spokesman photo dissolving into Mist behind the copy, the pilot form as
   one wide card across the bottom, and the trust ribbon under it.
 
   One set of markup serves both (Dec 9, 2026; see Hero.tsx). In the page, in order: the desktop photo and its veil,

@@ -1494,10 +1494,18 @@ button:focus-visible, .lang:focus-visible {
       try { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { res(null); }; r.readAsArrayBuffer(file.slice(from, to)); } catch (e) { res(null); }
     });
   }
+  // A photo taken from inside the form ("Take Photo" in the phone's own menu) often carries no camera record. It was made
+  // moments ago, so the phone's clock is its time: source 'form', and its time shows like any other. An older file with no
+  // camera record stays 'file' and shows no time. An iPhone dates every picked file at the moment it is picked, so there
+  // only the name its camera gives a new photo (image.jpg) counts.
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   function readTaken(file) {
     var fallback = function () {
-      var d = new Date(file.lastModified || Date.now()), p = function (n) { return (n < 10 ? '0' : '') + n; };
-      return {taken: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()), offset: null, source: 'file'};
+      var now = Date.now(), lm = file.lastModified || 0, p = function (n) { return (n < 10 ? '0' : '') + n; };
+      var fresh = lm > 0 && Math.abs(now - lm) <= 180000 && (!IOS || /^image\.jpe?g$/i.test(file.name || ''));
+      var d = new Date(lm || now), off = -d.getTimezoneOffset(), a = Math.abs(off);
+      return {taken: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()),
+              offset: fresh ? (off < 0 ? '-' : '+') + p(Math.floor(a / 60)) + ':' + p(a % 60) : null, source: fresh ? 'form' : 'file'};
     };
     return slice(file, 0, 786432).then(function (head) {
       if (!head) return fallback();
@@ -1632,7 +1640,7 @@ button:focus-visible, .lang:focus-visible {
         if (r.h > r.w) tall = true;
         return h('li', null,
           r.thumb ? h('img', {class: 'pic', src: r.thumb, alt: ''}) : h('div', {class: 'pic nopic'}, icon('photo', 28, 1.6)),
-          h('span', {class: 'time', text: r.source === 'photo' ? clock(r.taken) : t('no_time')}),
+          h('span', {class: 'time', text: r.source === 'photo' || r.source === 'form' ? clock(r.taken) : t('no_time')}),
           h('button', {class: 'x', type: 'button', 'aria-label': t('remove'), onclick: function () { removePhoto(bucket, id); }}, h('span', null, icon('x', 14, 2.4))));
       })));
     }

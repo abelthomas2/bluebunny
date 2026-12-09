@@ -174,9 +174,6 @@
 .feePrice { font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .feeNote { margin: 3px 0 0; font-size: 14px; line-height: 1.45; color: #5E6E7B; }
 
-/* ================= the estimator's same-day switch ================= */
-.timingNote { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; color: #5E6E7B; }
-
 @media (min-width: 1024px) {
   /* the three prices sit on one line whatever the tile's label holds */
   .tile { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }

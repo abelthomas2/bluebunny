@@ -1,39 +1,60 @@
+import type { ReactNode } from 'react';
 import { getImageProps } from 'next/image';
 import TrackedLink from '@/app/components/TrackedLink';
 import HeroPilotForm from '@/app/components/HeroPilotForm';
-import { Icon, Star } from '@/app/components/BrandIcons';
+import { Icon, Star, type IconName } from '@/app/components/BrandIcons';
 import { FORM_ANCHOR, PHONE_DISPLAY, PHONE_TEL } from '@/app/lib/brand';
-import { GOOGLE_RATING, GOOGLE_RATING_COUNT } from '@/app/lib/reviews';
+import { GOOGLE_RATING } from '@/app/lib/reviews';
 import s from './Hero.module.css';
 
+/*
+  One hero for every screen (Dec 9, 2026). The headline, the lead, the three checks, the phone link and the trust
+  ribbon are each in the page once; Hero.module.css moves and restyles them for phones ("Staggered") and for
+  desktop ("Fade"). Before this the page carried two full copies and hid one, so anything that reads the page
+  without looking at it (search engines, AI summaries, screen readers with styles off) met two headlines.
+  Only the two photos stay separate: they are different pictures, and each layout downloads its own.
+*/
+
 // Copy from the design file, word for word.
-const EYEBROW = 'Orlando / Disney corridor';
-const HEADLINE = 'Vacation rental cleaning that reports back.';
+const EYEBROW = 'For Orlando property managers';
 
-// Desktop: the lead breaks exactly where the design's does (its column is 560 px at every desktop width), so a
-// browser that wraps text a little differently (Safari) still shows the same three lines.
-const LEAD_DESKTOP_LINES = [
-  'We clean, re-linen and restock your short-term rentals, then',
-  'send a full report within 30 minutes of lockup. You stop',
-  'managing cleaners.',
-];
+// The headline's two lines: a white plate each on phones, the two lines of the 48 px headline on desktop.
+const HEADLINE_TOP = 'Vacation rental cleaning';
+const HEADLINE_BOTTOM = 'that reports back.';
 
-// Phones: the lead wraps however the screen wraps it (on a 390 px phone exactly as in the design, "short-term" ending
-// the first line); it only never splits "re-linen". The checks never leave one word alone on a last line or split
-// "guest-ready" (Safari does both otherwise).
-// \u00A0 is a no-break space and \u2060 an invisible word joiner: same letters, same spacing as the design.
-const LEAD_MOBILE =
-  'We clean, re-\u2060linen and restock your short-term rentals, then send a full report within 30 minutes of lockup. You stop managing cleaners.';
-const CHECKS_MOBILE = [
+// The lead, one paragraph. Its two line ends ("\n") are where the design's desktop lines end. Desktop keeps them
+// (white-space: pre in the style sheet), so the lead breaks exactly where the design's does (its column is 560 px
+// at every desktop width) even in a browser that wraps text a little differently (Safari). On phones a line end is
+// an ordinary space, and the paragraph wraps as the screen wraps it (on a 390 px phone exactly as in the design,
+// "short-term" ending the first line).
+// "re-linen" must not split at its hyphen: it sits in a no-wrap span, so the text holds no invisible character
+// (a word joiner inside "re-linen" read as a stray character to tools that read the page).
+const LEAD: ReactNode = (
+  <>
+    {'We clean, '}
+    <span className={s.nowrap}>re-linen</span>
+    {' and restock your short-term rentals, then\nsend a full report within 30 minutes of lockup. You stop\nmanaging cleaners.'}
+  </>
+);
+
+// The checks never leave one word alone on a last line or split "guest-ready" (Safari does both otherwise).
+// \u00A0 is a no-break space, an ordinary visible space that a line cannot end on. It is used here rather than a
+// no-wrap span because Safari lets a no-wrap span run up to a space's width past the edge before it wraps it.
+const CHECKS: ReactNode[] = [
   'Cleaning, linens and restock from one\u00A0partner',
   'A photo and damage report on every\u00A0turn',
-  'A free reclean if a turn is not\u00A0guest-\u2060ready',
+  <>
+    A free reclean if a turn is <span className={s.nowrap}>not guest-ready</span>
+  </>,
 ];
 
-const CHECKS = [
-  'Cleaning, linens and restock from one partner',
-  'A photo and damage report on every turn',
-  'A free reclean if a turn is not guest-ready',
+// The trust ribbon. "label" is the text in the page, shown on desktop; phones have room for the short form only,
+// which the style sheet draws from data-short (so no line is in the page twice).
+const RIBBON: { icon: IconName; label: string; short: string }[] = [
+  { icon: 'shield', label: 'Insured and bonded', short: 'Insured, bonded' },
+  { icon: 'calendar', label: 'Same-day turns in 3.5 hours', short: 'Same-day in 3.5 hrs' },
+  // the no-show promise (Abel, Dec 9, 2026); the 30-minute report is in the lead, right above
+  { icon: 'users', label: 'Backup cleaners on standby', short: 'Backups on standby' },
 ];
 
 // A 1 x 1 transparent GIF. Each photo's <picture> swaps to it on the layout that doesn't show that photo,
@@ -62,162 +83,106 @@ const mobilePhoto = getImageProps({
   fetchPriority: 'high',
 }).props;
 
-function Checks({ className, mobile }: { className: string; mobile?: boolean }) {
-  return (
-    <ul className={`${s.checks} ${className}`}>
-      {CHECKS.map((item, i) => (
-        <li key={item}>
-          <Icon name="check" size={18} strokeWidth={2.2} />
-          <span>{mobile ? CHECKS_MOBILE[i] : item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 const rating = GOOGLE_RATING !== null ? GOOGLE_RATING.toFixed(1) : null;
-const ratingDesktop =
-  rating === null
-    ? 'Rated on Google'
-    : `${rating} on Google${GOOGLE_RATING_COUNT !== null ? ` · ${GOOGLE_RATING_COUNT} reviews` : ''}`;
-const ratingMobile = rating === null ? 'Rated on Google' : `${rating} on Google`;
+// The rating without the count of reviews (Abel, Dec 9, 2026).
+const ratingText = rating === null ? 'Rated on Google' : `${rating} on Google`;
 
 export default function Hero() {
   return (
-    <>
-      {/* id kept from the old hero: the logo and older links point at #pm-hero */}
-      <section id="pm-hero" className={s.hero}>
-        {/* ---------- phone and small windows: Staggered ---------- */}
-        <div className={s.mobileOnly}>
-          <div className={s.band}>
-            <picture>
-              <source media="(min-width: 1024px)" srcSet={BLANK} />
-              <img {...mobilePhoto} alt={mobilePhoto.alt} className={s.bandPhoto} />
-            </picture>
-            <p className={`${s.chip} ${s.mono}`}>
-              <span>{EYEBROW}</span>
-            </p>
-            <h1 className={s.bandTitle}>
-              <span className={s.plateTop}>
-                <span className={s.plate}>Vacation rental cleaning</span>
-              </span>{' '}
-              <span className={s.plateBottom}>
-                <span className={s.plate}>that reports back.</span>
-              </span>
-            </h1>
-          </div>
+    // id kept from the old hero: the logo and older links point at #pm-hero
+    <section id="pm-hero" className={s.hero}>
+      {/* Desktop only: the photo, and the Mist veil that fades it in behind the copy. */}
+      <div className={s.photo}>
+        <picture>
+          <source media="(max-width: 1023.98px)" srcSet={BLANK} />
+          <img {...desktopPhoto} alt={desktopPhoto.alt} />
+        </picture>
+      </div>
+      <div className={s.veil} aria-hidden="true" />
 
-          <div className={s.rest}>
-            <p className={s.leadMobile}>{LEAD_MOBILE}</p>
-            <Checks className={s.checksMobile} mobile />
-            <div className={s.ctaRow}>
-              <TrackedLink
-                href={FORM_ANCHOR}
-                event="cta_onboarding_tap"
-                eventProps={{ location: 'hero' }}
-                className={`${s.btn} ${s.btnPrimary} ${s.ctaPilot}`}
-              >
-                Start a pilot
-              </TrackedLink>
+      <div className={s.copy}>
+        {/* Phones: the photo band, with the label and the headline's two plates on it.
+            Desktop: just the label and the headline, at the top of the copy column. */}
+        <div className={s.band}>
+          <picture className={s.bandPicture}>
+            <source media="(min-width: 1024px)" srcSet={BLANK} />
+            <img {...mobilePhoto} alt={mobilePhoto.alt} className={s.bandPhoto} />
+          </picture>
+          <p className={`${s.eyebrow} ${s.mono}`}>
+            <span>{EYEBROW}</span>
+          </p>
+          <h1 className={s.title}>
+            <span className={s.plateTop}>
+              <span className={s.plate}>{HEADLINE_TOP}</span>
+            </span>{' '}
+            <span className={s.plateBottom}>
+              <span className={s.plate}>{HEADLINE_BOTTOM}</span>
+            </span>
+          </h1>
+        </div>
+
+        <div className={s.rest}>
+          <p className={s.lead}>{LEAD}</p>
+          <ul className={s.checks}>
+            {CHECKS.map((item, i) => (
+              <li key={i}>
+                <Icon name="check" size={18} strokeWidth={2.2} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          {/* Phones: two buttons, "Start a pilot" and "Call or text". Desktop: the pilot form is right there in
+              the hero, so the pilot button is not shown and the same phone link reads "Prefer to talk? Call or text". */}
+          <div className={s.cta}>
+            <TrackedLink
+              href={FORM_ANCHOR}
+              event="cta_onboarding_tap"
+              eventProps={{ location: 'hero' }}
+              className={s.pilot}
+            >
+              Start a pilot
+            </TrackedLink>
+            <span className={s.talkIcon}>
+              <Icon name="phone" size={18} />
+            </span>
+            <p className={s.talk}>
+              <span className={s.talkPrefix}>Prefer to talk?{' '}</span>
               <TrackedLink
                 href={PHONE_TEL}
                 event="cta_call_tap"
                 eventProps={{ location: 'hero' }}
-                className={`${s.btn} ${s.btnSecondary} ${s.ctaCall}`}
+                className={s.call}
               >
                 Call or text {PHONE_DISPLAY}
               </TrackedLink>
-            </div>
-          </div>
-
-          <div className={s.ribbonMobile}>
-            <ul className={`${s.ribbonMobileList} ${s.mono}`}>
-              <li>
-                <Star size={15} />
-                <span>{ratingMobile}</span>
-              </li>
-              <li>
-                <Icon name="shield" size={16} className={s.ribbonIcon} />
-                <span>Insured, bonded</span>
-              </li>
-              <li>
-                <Icon name="file" size={16} className={s.ribbonIcon} />
-                <span>Public SOP</span>
-              </li>
-              <li>
-                <Icon name="clock" size={16} className={s.ribbonIcon} />
-                <span>Report in 30 min</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* ---------- desktop: Fade ---------- */}
-        <div className={s.desktopOnly}>
-          <div className={s.photo}>
-            <picture>
-              <source media="(max-width: 1023.98px)" srcSet={BLANK} />
-              <img {...desktopPhoto} alt={desktopPhoto.alt} />
-            </picture>
-          </div>
-          <div className={s.veil} aria-hidden="true" />
-          <div className={s.copy}>
-            <p className={`${s.eyebrow} ${s.mono}`}>{EYEBROW}</p>
-            <h1 className={s.title}>{HEADLINE}</h1>
-            <p className={s.lead}>
-              {LEAD_DESKTOP_LINES.map((line, i) => (
-                <span key={line} className={s.leadLine}>
-                  {line}
-                  {i < LEAD_DESKTOP_LINES.length - 1 ? ' ' : ''}
-                </span>
-              ))}
             </p>
-            <Checks className={s.checksDesktop} />
-            <div className={s.talk}>
-              <Icon name="phone" size={18} />
-              <p>
-                Prefer to talk?{' '}
-                <TrackedLink
-                  href={PHONE_TEL}
-                  event="cta_call_tap"
-                  eventProps={{ location: 'hero' }}
-                  className={s.talkLink}
-                >
-                  Call or text {PHONE_DISPLAY}
-                </TrackedLink>
-              </p>
-            </div>
           </div>
         </div>
+      </div>
 
-        {/* The pilot form: a card under the ribbon on phones, one wide card across the bottom on desktop.
-            On desktop its slot sets how far down the hero the card sits (see .formSlot). */}
-        <div className={s.formSlot}>
-          <HeroPilotForm />
-        </div>
-      </section>
-
-      {/* ---------- desktop trust ribbon, right under the hero ---------- */}
-      <div className={s.ribbonDesktop}>
-        <ul className={`${s.ribbonDesktopList} ${s.mono}`}>
+      {/* The trust ribbon: between the buttons and the form on phones, under the form (the foot of the hero) on desktop. */}
+      <div className={s.ribbon}>
+        <ul className={`${s.ribbonList} ${s.mono}`}>
           <li>
             <Star size={16} />
-            <span>{ratingDesktop}</span>
+            <span>{ratingText}</span>
           </li>
-          <li>
-            <Icon name="shield" size={18} className={s.ribbonIcon} />
-            <span>Insured and bonded</span>
-          </li>
-          <li>
-            <Icon name="file" size={18} className={s.ribbonIcon} />
-            <span>Public 25-page SOP</span>
-          </li>
-          <li>
-            <Icon name="clock" size={18} className={s.ribbonIcon} />
-            <span>Report within 30 minutes of lockup</span>
-          </li>
+          {RIBBON.map((item) => (
+            <li key={item.icon}>
+              <Icon name={item.icon} size={18} className={s.ribbonIcon} />
+              <span className={s.label} data-short={item.short}>
+                <span className={s.long}>{item.label}</span>
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
-    </>
+
+      {/* The pilot form: a card under the ribbon on phones, one wide card across the bottom on desktop.
+          On desktop its slot sets how far down the hero the card sits (see .formSlot). */}
+      <div className={s.formSlot}>
+        <HeroPilotForm />
+      </div>
+    </section>
   );
 }

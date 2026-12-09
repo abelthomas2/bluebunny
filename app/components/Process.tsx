@@ -8,13 +8,12 @@ import s from './Process.module.css';
 
 // Copy follows the design file (Blue Bunny design board), word for word.
 
-// ⁠ after the hyphen keeps "guest-ready" on one line.
-const RECLEAN = 'A free reclean if a turn is not guest-⁠ready.';
 
+// The order is the promise first, then what we do, then the conditions (Abel, Dec 9, 2026).
 const TERMS = [
+  'Call or text us. We reply within 15 minutes.',
+  "We reclean at no charge. If we cannot reach it before check-in, we credit 50% of that turn's price.",
   'Send photos before the next check-in, and within 24 hours of the report.',
-  'We reclean at no charge, as fast as we can get there.',
-  "If we cannot reach it before check-in, we credit 50% of that turn's price.",
 ];
 
 /** "What happens on every single turn": the six steps, the public SOP and the reclean guarantee. */
@@ -58,7 +57,9 @@ export default function Process() {
                 </span>
                 <p className={s.label}>Our guarantee</p>
               </div>
-              <h3 className={s.promiseTitle}>{RECLEAN}</h3>
+              <h3 className={s.promiseTitle}>
+                A free reclean if a turn is not <span className={s.nowrap}>guest-ready.</span>
+              </h3>
               <ol className={s.terms}>
                 {TERMS.map((term, i) => (
                   <li key={term} className={s.term}>

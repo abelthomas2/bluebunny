@@ -20,7 +20,7 @@ const STEPS = [
   },
 ];
 
-const TERMS = ['No long-term contract', 'No deposit', 'Weekly invoices, net-7', 'Free reclean if a turn is not guest-ready'];
+const TERMS = ['No long-term contract', 'No deposit', 'Weekly invoices, net-7', 'Free reclean guarantee'];
 
 /** "Your first turns within 72 hours.": the three steps of starting a pilot, the terms, and the way to the form. */
 export default function HowItStarts() {

@@ -371,3 +371,6 @@
   outline: 2px solid #1D5F8A;
   outline-offset: 2px;
 }
+
+/* words that must stay on one line (no invisible characters in the text) */
+.nowrap { white-space: nowrap; }

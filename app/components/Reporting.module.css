@@ -304,8 +304,63 @@
   color: #0C1014;
 }
 
+/* ---------- supplies and lockup: two more lines of the sample report, under its numbers ---------- */
+.strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.stripCell {
+  min-width: 0;
+  padding: 12px 14px;
+  background: #F4F9FD;
+  border: 1px solid #E2EEF5;
+  border-radius: 12px;
+}
+
+.stripLabel {
+  margin: 0;
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  color: #5E6E7B;
+}
+
+.stripText {
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ticks {
+  list-style: none;
+  margin: 5px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tick {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.tick svg {
+  flex: none;
+  margin-top: 3px;
+  color: #2978A5;
+}
+
 /* ================= from 720 px (tablets and up): the two links share a row ================= */
 @media (min-width: 720px) {
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .actions {
     flex-direction: row;
     flex-wrap: wrap;
@@ -380,7 +435,7 @@
   .split {
     display: grid;
     grid-template-columns: calc(520px + (100% - 844px) * 2 / 3) calc(300px + (100% - 844px) / 3);
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto 1fr;
     gap: 0 24px;
     align-items: start;
   }
@@ -396,9 +451,15 @@
     margin-top: 14px;
   }
 
-  .actions {
+  .strip {
     grid-column: 1;
     grid-row: 3;
+    margin-top: 14px;
+  }
+
+  .actions {
+    grid-column: 1;
+    grid-row: 4;
     margin-top: 18px;
   }
 

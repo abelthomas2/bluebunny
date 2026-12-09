@@ -10,6 +10,9 @@ const BASE_FEE = 50;
 const PER_BEDROOM = 19;
 const PER_BATHROOM = 18;
 const DEEP_CLEAN_RATE = 0.4; // of the turn's price before add-ons
+const TEAM_FEE = 50; // two cleaners, on a same-day turn at a home with more than TEAM_OVER bedrooms
+const LAUNDRY_FEE = 20; // offsite laundry handling, on the same turns
+const TEAM_OVER = 3;
 const MIN_ROOMS = 1;
 const MAX_ROOMS = 10;
 
@@ -61,6 +64,7 @@ export default function PriceEstimator() {
   const [bedrooms, setBedrooms] = useState(3);
   const [bathrooms, setBathrooms] = useState(2);
   const [selected, setSelected] = useState<Set<AddOnId>>(new Set());
+  const [sameDay, setSameDay] = useState(false);
   const used = useRef(false);
 
   // once per visit, the first time the visitor changes anything
@@ -84,12 +88,16 @@ export default function PriceEstimator() {
   const turn = BASE_FEE + bedrooms * PER_BEDROOM + bathrooms * PER_BATHROOM;
   const consumables = 7 + 4 * bathrooms;
   const deepClean = Math.round(turn * DEEP_CLEAN_RATE);
+  // A same-day turn costs nothing extra up to 3 bedrooms. Over that it gets two cleaners and offsite laundry.
+  const big = bedrooms > TEAM_OVER;
+  const team = sameDay && big;
   const total =
     turn +
     (selected.has('pool') ? 18 : 0) +
     (selected.has('grill') ? 12 : 0) +
     (selected.has('consumables') ? consumables : 0) +
-    (selected.has('deepclean') ? deepClean : 0);
+    (selected.has('deepclean') ? deepClean : 0) +
+    (team ? TEAM_FEE + LAUNDRY_FEE : 0);
 
   const sum = [
     `$${BASE_FEE} base`,
@@ -99,6 +107,7 @@ export default function PriceEstimator() {
     ...(selected.has('grill') ? ['grill $12'] : []),
     ...(selected.has('consumables') ? [`consumables $${consumables}`] : []),
     ...(selected.has('deepclean') ? [`deep clean $${deepClean}`] : []),
+    ...(team ? [`team $${TEAM_FEE}`, `laundry $${LAUNDRY_FEE}`] : []),
   ].join(' + ');
 
   return (
@@ -137,6 +146,29 @@ export default function PriceEstimator() {
             );
           })}
         </div>
+      </div>
+
+      <div className={s.addOns}>
+        <span className={s.smallLabel}>Timing</span>
+        <div className={s.chips}>
+          <button
+            type="button"
+            className={sameDay ? `${s.chip} ${s.chipOn}` : s.chip}
+            aria-pressed={sameDay}
+            onClick={() => {
+              markUse();
+              setSameDay((on) => !on);
+            }}
+          >
+            <span>Same-day turn</span>
+            <span className={s.chipTag}>{big ? `+ $${TEAM_FEE + LAUNDRY_FEE}` : 'no fee'}</span>
+          </button>
+        </div>
+        <p className={s.timingNote}>
+          {big
+            ? `Over 3 bedrooms, a same-day turn gets two cleaners ($${TEAM_FEE}) and offsite laundry ($${LAUNDRY_FEE}).`
+            : 'Same-day turns at 3 bedrooms or fewer cost nothing extra.'}
+        </p>
       </div>
 
       <div className={s.spring} />

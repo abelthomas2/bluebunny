@@ -22,6 +22,10 @@ const STATS = [
   { value: '2 hr 7 min', caption: 'On site' },
 ];
 
+// Supplies and lockup, as the sample report itself has them (Dec 9, 2026: the card showed only photos, the flag and four numbers).
+const SUPPLIES = '8 items counted, 2 low: paper towels and dish soap.';
+const LOCKUP = ['Doors locked, windows closed', 'Thermostat 70°F, fan auto', 'Access credentials deleted'];
+
 // The photos are the sample turn's own, the ones the sample report page shows in its album.
 const ALBUM = '/samplereport';
 
@@ -126,6 +130,24 @@ export default function Reporting() {
                   </li>
                 ))}
               </ul>
+
+              <div className={s.strip}>
+                <div className={s.stripCell}>
+                  <p className={s.stripLabel}>Supplies</p>
+                  <p className={s.stripText}>{SUPPLIES}</p>
+                </div>
+                <div className={s.stripCell}>
+                  <p className={s.stripLabel}>Lockup</p>
+                  <ul className={s.ticks}>
+                    {LOCKUP.map((line) => (
+                      <li key={line} className={s.tick}>
+                        <Icon name="check" size={14} strokeWidth={2.2} />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
 
               <div className={s.actions}>
                 <TrackedLink

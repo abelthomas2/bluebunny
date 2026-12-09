@@ -1,6 +1,6 @@
 /*
   "Price any turn yourself." The pricing section, from the design file (Blue Bunny design board).
-  Two parts: the base prices with the add-on list, and the estimator.
+  Three parts: the base prices with the add-on list, the estimator, and the situational fees.
   Phones first; the design's computer sizes start at 1024 px, like the other sections.
   The shared section frame and heading are in Section.module.css.
 */
@@ -158,4 +158,37 @@
   .wide { display: inline; }
   .total { font-size: 34px; }
 
+}
+
+/* ================= the base tile's note: what the base fee covers ================= */
+.tileNote { display: block; margin-top: 1px; font-size: 13px; line-height: 1.35; color: #5E6E7B; }
+
+/* ================= situational fees (back on Dec 9, 2026; always open) ================= */
+.feesCard { margin-top: 16px; padding: 18px; min-width: 0; }
+.labelFees { margin-bottom: 6px; }
+.fees { list-style: none; margin: 0; padding: 0; }
+.fee { padding: 11px 0; border-bottom: 1px solid #E2EEF5; }
+.fee:last-child { border-bottom: 0; }
+.feeHead { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.feeName { flex: 1 1 0; min-width: 0; font-size: 15px; font-weight: 500; }
+.feePrice { font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.feeNote { margin: 3px 0 0; font-size: 14px; line-height: 1.45; color: #5E6E7B; }
+
+/* ================= the estimator's same-day switch ================= */
+.timingNote { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; color: #5E6E7B; }
+
+@media (min-width: 1024px) {
+  /* the three prices sit on one line whatever the tile's label holds */
+  .tile { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
+  .tileNote { margin-top: 0; font-size: 12.5px; white-space: nowrap; }
+  .tile dd { margin-top: auto; padding-top: 8px; }
+
+  .feesCard { margin-top: 24px; padding: 24px; }
+  .labelFees { margin-bottom: 14px; }
+  .fees { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px 32px; }
+  .fee { padding: 0; border-bottom: 0; min-width: 0; }
+  .feeHead { gap: 12px; }
+  .feeName { flex: 0 1 auto; font-size: 16px; font-weight: 600; }
+  .feePrice { font-size: 15px; }
+  .feeNote { margin-top: 4px; line-height: 1.5; }
 }

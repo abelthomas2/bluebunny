@@ -20,8 +20,8 @@ export default function Footer() {
               </div>
             </div>
             <p className={s.areas}>
-              Vacation rental turnovers in the Orlando / Disney corridor: Kissimmee, Davenport, ChampionsGate, Four Corners,
-              Lake Buena Vista, International Drive.
+              Vacation rental turnovers in the Orlando / Disney corridor, including Kissimmee, Davenport, ChampionsGate,
+              Four Corners, Lake Buena Vista, International Drive, and surrounding areas.
             </p>
           </div>
 
